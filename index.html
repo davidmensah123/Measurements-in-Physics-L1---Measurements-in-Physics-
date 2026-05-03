@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Measurements in Physics | Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap');
+        
+        :root {
+            --primary: #2563eb;
+            --secondary: #64748b;
+            --accent: #f59e0b;
+            --bg: #f8fafc;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: #1e293b;
+        }
+
+        .math {
+            font-family: 'Fira Code', monospace;
+            background: #e2e8f0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .interactive-section {
+            border-left: 4px solid var(--primary);
+        }
+
+        .drop-zone {
+            min-height: 50px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px;
+            background: #f1f5f9;
+        }
+
+        .draggable {
+            cursor: grab;
+            user-select: none;
+        }
+
+        .draggable:active {
+            cursor: grabbing;
+        }
+
+        .success-bg { background-color: #dcfce7; border-color: #22c55e; }
+        .error-bg { background-color: #fee2e2; border-color: #ef4444; }
+
+        @keyframes bounce-subtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .hero-pattern {
+            background-color: #2563eb;
+            background-image: radial-gradient(#3b82f6 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .quiz-option {
+            transition: all 0.2s;
+            cursor: pointer;
+            border: 2px solid #e2e8f0;
+        }
+
+        .quiz-option:hover {
+            border-color: #2563eb;
+            background-color: #f0f7ff;
+        }
+
+        .quiz-option.selected {
+            border-color: #2563eb;
+            background-color: #ebf5ff;
+        }
+
+        .quiz-option.correct {
+            border-color: #22c55e;
+            background-color: #f0fdf4;
+        }
+
+        .quiz-option.incorrect {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+        }
+    </style>
+</head>
+<body class="pb-20">
+
+    <!-- Hero Header -->
+    <header class="hero-pattern text-white py-16 px-6 text-center">
+        <h1 class="text-4xl md:text-6xl font-extrabold mb-4">Measurements in Physics</h1>
+        <p class="text-xl opacity-90 max-w-2xl mx-auto">Mastering the language of science: Units, Significant Figures, and Estimation.</p>
+        <div class="mt-8 flex justify-center gap-4">
+            <span class="bg-white/20 backdrop-blur-md px-4 py-2 rounded-full text-sm font-semibold">IB, AQA, OCR, and EDEXCEL</span>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 -mt-10">
+        
+        <!-- Learning Objectives -->
+        <section class="card p-8 mb-12 border-t-8 border-accent">
+            <h2 class="text-2xl font-bold mb-4 flex items-center">
+                <i class="fas fa-bullseye text-accent mr-3"></i> Learning Objectives
+            </h2>
+            <ul class="grid md:grid-cols-3 gap-6 text-secondary font-medium">
+                <li class="flex items-start">
+                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                    Deduce derived and fundamental units of physical quantities.
+                </li>
+                <li class="flex items-start">
+                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                    Apply order of magnitude ratios and approximations.
+                </li>
+                <li class="flex items-start">
+                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                    Estimate quantities to correct significant figures.
+                </li>
+            </ul>
+        </section>
+
+        <!-- Section 0: Nature of Science -->
+        <section class="mb-16">
+            <div class="flex items-center mb-6">
+                <div class="w-12 h-12 bg-indigo-500 text-white rounded-lg flex items-center justify-center mr-4 shadow-lg">
+                    <i class="fas fa-microscope text-xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold">The Nature of Science</h2>
+            </div>
+
+            <div class="card p-8 border-l-4 border-indigo-500 bg-indigo-50/30">
+                <h3 class="text-xl font-bold mb-4">Physics: An Experimental Science</h3>
+                <p class="text-secondary leading-relaxed mb-6">
+                    Physics is based on observations of the physical world. Scientists develop <strong>models</strong> and <strong>theories</strong> to explain these observations. These theories are then tested through experimentation. If evidence contradicts a theory, it must be refined or replaced.
+                </p>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="p-4 bg-white rounded-xl shadow-sm border border-indigo-100">
+                        <h4 class="font-bold text-indigo-700 mb-2">Evidence-Based</h4>
+                        <p class="text-sm text-secondary">Scientific knowledge is derived from reproducible evidence rather than authority. This requires precise measurements and standardized units to ensure consistency across the global community.</p>
+                    </div>
+                    <div class="p-4 bg-white rounded-xl shadow-sm border border-indigo-100">
+                        <h4 class="font-bold text-indigo-700 mb-2">Modeling Reality</h4>
+                        <p class="text-sm text-secondary">Models are mathematical or conceptual simplifications of complex systems. They help us make predictions—like Fermi's estimations—that can be verified through rigorous data collection.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Units -->
+        <section class="mb-16">
+            <div class="flex items-center mb-6">
+                <div class="w-12 h-12 bg-blue-600 text-white rounded-lg flex items-center justify-center mr-4 shadow-lg">
+                    <i class="fas fa-ruler-combined text-xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold">Fundamental vs Derived Units</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div class="card p-6 border-l-4 border-blue-500">
+                    <h3 class="text-xl font-bold mb-3">The SI Fundamentals</h3>
+                    <p class="text-secondary mb-4 text-sm">Every measurement in the universe is built from 7 base units. Here are the core 5 we focus on:</p>
+                    <div class="space-y-3">
+                        <div class="flex justify-between p-2 bg-blue-50 rounded">
+                            <span class="font-semibold">Length</span>
+                            <span class="math">meter (m)</span>
+                        </div>
+                        <div class="flex justify-between p-2 bg-blue-50 rounded">
+                            <span class="font-semibold">Mass</span>
+                            <span class="math">kilogram (kg)</span>
+                        </div>
+                        <div class="flex justify-between p-2 bg-blue-50 rounded">
+                            <span class="font-semibold">Time</span>
+                            <span class="math">second (s)</span>
+                        </div>
+                        <div class="flex justify-between p-2 bg-blue-50 rounded">
+                            <span class="font-semibold">Current</span>
+                            <span class="math">ampere (A)</span>
+                        </div>
+                        <div class="flex justify-between p-2 bg-blue-50 rounded">
+                            <span class="font-semibold">Temperature</span>
+                            <span class="math">kelvin (K)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card p-6 border-l-4 border-purple-500">
+                    <h3 class="text-xl font-bold mb-3">Derived Units</h3>
+                    <p class="text-secondary mb-4 text-sm">Derived units are combinations of fundamental units. For example, Force (F = ma) is measured in Newtons (N).</p>
+                    <div class="p-4 bg-purple-50 rounded-lg text-center">
+                        <p class="text-lg font-bold text-purple-700">1 N = 1 kg ⋅ m/s²</p>
+                        <p class="text-xs text-secondary mt-1">Force = Mass × Acceleration</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Unit Deduction Task -->
+            <div class="card p-8 bg-slate-900 text-white shadow-2xl">
+                <h3 class="text-xl font-bold mb-6 text-blue-400">Interactive Task: Unit Deduction</h3>
+                <p class="mb-6 opacity-80">Drag the fundamental unit components to match the derived quantities.</p>
+                
+                <div class="space-y-8">
+                    <div class="grid md:grid-cols-2 gap-x-12 gap-y-8">
+                        <!-- Force -->
+                        <div class="unit-task" data-id="force">
+                            <p class="mb-2 font-semibold text-blue-300">Force (F = ma)</p>
+                            <div id="drop-force" class="drop-zone text-slate-900" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+                        </div>
+
+                        <!-- Pressure -->
+                        <div class="unit-task" data-id="pressure">
+                            <p class="mb-2 font-semibold text-blue-300">Pressure (P = F/A)</p>
+                            <div id="drop-pressure" class="drop-zone text-slate-900" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+                        </div>
+
+                        <!-- Work/Energy -->
+                        <div class="unit-task" data-id="energy">
+                            <p class="mb-2 font-semibold text-blue-300">Energy (E = F ⋅ d)</p>
+                            <div id="drop-energy" class="drop-zone text-slate-900" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+                        </div>
+
+                        <!-- Power -->
+                        <div class="unit-task" data-id="power">
+                            <p class="mb-2 font-semibold text-blue-300">Power (P = E / t)</p>
+                            <div id="drop-power" class="drop-zone text-slate-900" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+                        </div>
+                    </div>
+
+                    <!-- Options -->
+                    <div class="pt-6 border-t border-slate-700">
+                        <p class="text-xs uppercase tracking-widest text-slate-500 mb-4">Fundamental Parts</p>
+                        <div class="flex flex-wrap gap-3">
+                            <div id="u1" draggable="true" ondragstart="drag(event)" class="draggable px-3 py-1 bg-white text-slate-900 rounded font-mono font-bold shadow">kg</div>
+                            <div id="u2" draggable="true" ondragstart="drag(event)" class="draggable px-3 py-1 bg-white text-slate-900 rounded font-mono font-bold shadow">m</div>
+                            <div id="u3" draggable="true" ondragstart="drag(event)" class="draggable px-3 py-1 bg-white text-slate-900 rounded font-mono font-bold shadow">m⁻¹</div>
+                            <div id="u4" draggable="true" ondragstart="drag(event)" class="draggable px-3 py-1 bg-white text-slate-900 rounded font-mono font-bold shadow">m²</div>
+                            <div id="u5" draggable="true" ondragstart="drag(event)" class="draggable px-3 py-1 bg-white text-slate-900 rounded font-mono font-bold shadow">s⁻²</div>
+                            <div id="u6" draggable="true" ondragstart="drag(event)" class="draggable px-3 py-1 bg-white text-slate-900 rounded font-mono font-bold shadow">s⁻³</div>
+                        </div>
+                        <button onclick="checkUnits()" class="mt-8 bg-blue-600 hover:bg-blue-500 text-white px-6 py-2 rounded-full transition-all font-bold">Verify Solutions</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Significant Figures -->
+        <section class="mb-16">
+            <div class="flex items-center mb-6">
+                <div class="w-12 h-12 bg-amber-500 text-white rounded-lg flex items-center justify-center mr-4 shadow-lg">
+                    <i class="fas fa-calculator text-xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold">Significant Figures</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div class="card p-6 bg-amber-50">
+                    <h4 class="font-bold mb-2">Non-Zeroes</h4>
+                    <p class="text-sm">Always significant.<br><b>54,768</b> (5 sig figs)</p>
+                </div>
+                <div class="card p-6 bg-amber-50">
+                    <h4 class="font-bold mb-2">Sandwiched Zeroes</h4>
+                    <p class="text-sm">Always significant.<br><b>102</b> (3 sig figs)</p>
+                </div>
+                <div class="card p-6 bg-amber-50">
+                    <h4 class="font-bold mb-2">Leading Zeroes</h4>
+                    <p class="text-sm">Never significant.<br><b>0.0001</b> (1 sig fig)</p>
+                </div>
+            </div>
+
+            <div class="card p-8 bg-white border-2 border-dashed border-amber-200">
+                <h3 class="text-xl font-bold mb-4">Sig Fig Calculator & Practice</h3>
+                <div class="flex flex-col md:flex-row gap-4 mb-8">
+                    <input type="text" id="sigFigInput" placeholder="Enter a number (e.g. 0.05040)" class="flex-1 p-4 border-2 border-slate-200 rounded-xl focus:border-amber-500 outline-none transition-all font-mono">
+                    <button onclick="calcSigFigs()" class="bg-amber-500 text-white px-8 py-4 rounded-xl font-bold hover:bg-amber-600 transition-all">Analyze</button>
+                </div>
+                <div id="sigFigResult" class="hidden p-6 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                    <p class="text-sm text-secondary uppercase tracking-widest">Analysis Result</p>
+                    <p id="sigFigCount" class="text-4xl font-black text-slate-900 my-2"></p>
+                    <p id="sigFigExplanation" class="text-sm text-secondary"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Orders of Magnitude -->
+        <section class="mb-16">
+            <div class="flex items-center mb-6">
+                <div class="w-12 h-12 bg-emerald-600 text-white rounded-lg flex items-center justify-center mr-4 shadow-lg">
+                    <i class="fas fa-infinity text-xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold">Orders of Magnitude</h2>
+            </div>
+
+            <div class="card p-8 mb-8 overflow-hidden relative">
+                <div class="relative z-10">
+                    <h3 class="text-xl font-bold mb-4">Relative Scale Exploration</h3>
+                    <p class="text-secondary mb-8">Rounding numbers to the nearest power of 10. Can you match these?</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 bg-slate-50 rounded-lg flex justify-between items-center">
+                            <span>Mass of an adult human</span>
+                            <select class="p-2 border rounded outline-none text-emerald-700 font-bold" id="mag1">
+                                <option>Select...</option>
+                                <option value="10^1">10¹ kg</option>
+                                <option value="10^2">10² kg</option>
+                                <option value="10^3">10³ kg</option>
+                            </select>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-lg flex justify-between items-center">
+                            <span>Diameter of an atom</span>
+                            <select class="p-2 border rounded outline-none text-emerald-700 font-bold" id="mag2">
+                                <option>Select...</option>
+                                <option value="10^-10">10⁻¹⁰ m</option>
+                                <option value="10^-12">10⁻¹² m</option>
+                                <option value="10^-6">10⁻⁶ m</option>
+                            </select>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-lg flex justify-between items-center">
+                            <span>Mass of the Earth</span>
+                            <select class="p-2 border rounded outline-none text-emerald-700 font-bold" id="mag3">
+                                <option>Select...</option>
+                                <option value="10^24">10²⁴ kg</option>
+                                <option value="10^30">10³⁰ kg</option>
+                                <option value="10^20">10²⁰ kg</option>
+                            </select>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-lg flex justify-between items-center">
+                            <span>Mass of an apple</span>
+                            <select class="p-2 border rounded outline-none text-emerald-700 font-bold" id="mag4">
+                                <option>Select...</option>
+                                <option value="10^0">10⁰ kg</option>
+                                <option value="10^-1">10⁻¹ kg</option>
+                                <option value="10^-2">10⁻² kg</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button onclick="checkMagnitude()" class="mt-6 w-full bg-emerald-600 text-white py-3 rounded-lg font-bold shadow-lg hover:bg-emerald-700">Validate Scale Match</button>
+                </div>
+                <i class="fas fa-atom absolute -bottom-10 -right-10 text-emerald-50 text-[200px] z-0 rotate-12"></i>
+            </div>
+        </section>
+
+        <!-- Section 4: Estimation -->
+        <section class="mb-16">
+            <div class="flex items-center mb-6">
+                <div class="w-12 h-12 bg-red-600 text-white rounded-lg flex items-center justify-center mr-4 shadow-lg">
+                    <i class="fas fa-brain text-xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold">The Art of Estimation</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="card p-8 bg-red-50">
+                    <h3 class="text-xl font-bold mb-4">Enrico Fermi</h3>
+                    <p class="text-sm leading-relaxed mb-4">
+                        Enrico Fermi was famous for his rapid approximations. During the Trinity nuclear test (1945), he dropped scraps of paper as the blast wave passed. By measuring how far they were blown, he estimated the blast energy within minutes—while colleagues were still waiting for complex calculations.
+                    </p>
+                    <div class="p-4 bg-white rounded-lg shadow-inner border border-red-100">
+                        <p class="text-xs uppercase text-red-400 font-bold mb-2">Trinity Estimation</p>
+                        <p class="text-sm">Radius at 0.025s: <b>100m</b></p>
+                        <p class="text-sm">Air Density: <b>1.2 kg/m³</b></p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-4">
+                    <div class="card p-6 border-l-4 border-red-600">
+                        <h4 class="font-bold">Challenge: Grains of Sand</h4>
+                        <p class="text-sm text-secondary mb-3">How many grains of sand would fill the volume of the Earth?</p>
+                        <div class="flex gap-2">
+                            <input type="text" id="estimateSand" placeholder="10^?" class="p-2 border rounded w-full font-mono">
+                            <button onclick="revealEstimation('sand')" class="bg-red-600 text-white px-4 py-2 rounded text-sm">Reveal</button>
+                        </div>
+                        <p id="ansSand" class="hidden mt-2 text-xs text-red-600 font-bold bg-white p-2 rounded">Earth Volume ≈ 10²¹ m³, Sand grain ≈ 10⁻⁹ m³. Ratio ≈ 10³⁰ grains!</p>
+                    </div>
+
+                    <div class="card p-6 border-l-4 border-red-600">
+                        <h4 class="font-bold">Challenge: Hair Growth</h4>
+                        <p class="text-sm text-secondary mb-3">Estimate the speed of human hair growth in m/s.</p>
+                        <div class="flex gap-2">
+                            <input type="text" id="estimateHair" placeholder="10^-?" class="p-2 border rounded w-full font-mono">
+                            <button onclick="revealEstimation('hair')" class="bg-red-600 text-white px-4 py-2 rounded text-sm">Reveal</button>
+                        </div>
+                        <p id="ansHair" class="hidden mt-2 text-xs text-red-600 font-bold bg-white p-2 rounded">≈ 1cm/month → 0.01 / (30 * 24 * 3600) ≈ 10⁻⁹ m/s.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Knowledge Check (MCQs) -->
+        <section class="mb-16">
+            <div class="flex items-center mb-6">
+                <div class="w-12 h-12 bg-indigo-600 text-white rounded-lg flex items-center justify-center mr-4 shadow-lg">
+                    <i class="fas fa-question-circle text-xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold">Knowledge Check</h2>
+            </div>
+
+            <div id="quizContainer" class="space-y-6">
+                <!-- Existing Question 1 -->
+                <div class="card p-6 quiz-card" data-correct="1">
+                    <p class="font-bold mb-4">1. Why is it important to have the SI (Système Internationale d'Unités) system?</p>
+                    <div class="space-y-2">
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 0)">It uses English units which are easier to visualize.</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 1)">It ensures universal communication and consistent comparison of scientific data.</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 2)">It is the only system that allows for measurement of time.</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 3)">It makes all numbers in physics integers.</div>
+                    </div>
+                </div>
+
+                <!-- Existing Question 2 -->
+                <div class="card p-6 quiz-card" data-correct="0">
+                    <p class="font-bold mb-4">2. Is it possible for two quantities to have the same dimensions but different units?</p>
+                    <div class="space-y-2">
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 0)">Yes (e.g., miles and meters both measure the dimension of length).</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 1)">No, units and dimensions must have a one-to-one relationship.</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 2)">Yes, but only in the Imperial system.</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 3)">No, because dimensions are calculated from units.</div>
+                    </div>
+                </div>
+
+                <!-- Slide 8 Question 1 (Internal ID: Q7) -->
+                <div class="card p-6 quiz-card" data-correct="2">
+                    <p class="font-bold mb-4">3. Which of the following is a fundamental SI unit?</p>
+                    <div class="space-y-2">
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 0)">Joule (J)</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 1)">Newton (N)</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 2)">Ampere (A)</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 3)">Watt (W)</div>
+                    </div>
+                </div>
+
+                <!-- Slide 8 Question 2 (Internal ID: Q8) -->
+                <div class="card p-6 quiz-card" data-correct="1">
+                    <p class="font-bold mb-4">4. Which of the following lists contains only fundamental units?</p>
+                    <div class="space-y-2">
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 0)">kilogram, tesla, kelvin</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 1)">ampere, second, candela</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 2)">newton, metre, ampere</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 3)">mole, second, joule</div>
+                    </div>
+                </div>
+
+                <!-- Slide 8 Question 3 (Internal ID: Q9) -->
+                <div class="card p-6 quiz-card" data-correct="0">
+                    <p class="font-bold mb-4">5. Which of the following is a derived unit?</p>
+                    <div class="space-y-2">
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 0)">Pascal (Pa)</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 1)">Mole (mol)</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 2)">Kelvin (K)</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 3)">Candela (cd)</div>
+                    </div>
+                </div>
+
+                <!-- Previous Question 3 (Now 6) -->
+                <div class="card p-6 quiz-card" data-correct="2">
+                    <p class="font-bold mb-4">6. How many significant figures are in 1546?</p>
+                    <div class="space-y-2">
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 0)">2</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 1)">3</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 2)">4</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 3)">5</div>
+                    </div>
+                </div>
+
+                <!-- Previous Question 4 (Now 7) -->
+                <div class="card p-6 quiz-card" data-correct="1">
+                    <p class="font-bold mb-4">7. How many significant figures are in 0.0407?</p>
+                    <div class="space-y-2">
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 0)">2</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 1)">3</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 2)">4</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 3)">5</div>
+                    </div>
+                </div>
+
+                <!-- Previous Question 5 (Now 8) -->
+                <div class="card p-6 quiz-card" data-correct="3">
+                    <p class="font-bold mb-4">8. How many significant figures are in -200.0?</p>
+                    <div class="space-y-2">
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 0)">1</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 1)">2</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 2)">3</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 3)">4</div>
+                    </div>
+                </div>
+
+                <!-- Previous Question 6 (Now 9) -->
+                <div class="card p-6 quiz-card" data-correct="0">
+                    <p class="font-bold mb-4">9. In the equation T = 2π√(m/k), where T is time and m is mass, what is the dimension of the spring constant k?</p>
+                    <div class="space-y-2">
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 0)">kg/s² (Mass / Time²)</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 1)">kg ⋅ s (Mass ⋅ Time)</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 2)">s/kg (Time / Mass)</div>
+                        <div class="p-3 rounded-lg quiz-option" onclick="handleQuizSelection(this, 3)">m/s² (Acceleration)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Progress -->
+    <div class="fixed bottom-0 w-full bg-white border-t border-slate-200 py-4 px-6 flex justify-between items-center shadow-2xl">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-slate-400 uppercase">Lesson Mastery</span>
+            <div class="w-32 md:w-64 h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div id="progressBar" class="h-full bg-blue-600 transition-all duration-500" style="width: 0%"></div>
+            </div>
+        </div>
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-blue-600 font-bold text-sm hover:underline">
+            Back to Top <i class="fas fa-arrow-up ml-1"></i>
+        </button>
+    </div>
+
+    <!-- Alert Modal Placeholder -->
+    <div id="modalOverlay" class="fixed inset-0 bg-black/50 hidden z-50 flex items-center justify-center p-6">
+        <div class="bg-white rounded-2xl p-8 max-w-sm w-full text-center shadow-2xl">
+            <div id="modalIcon" class="w-16 h-16 rounded-full mx-auto flex items-center justify-center mb-4"></div>
+            <h3 id="modalTitle" class="text-2xl font-bold mb-2"></h3>
+            <p id="modalMsg" class="text-secondary mb-6"></p>
+            <button onclick="closeModal()" class="bg-slate-900 text-white px-8 py-3 rounded-xl font-bold w-full">Got it</button>
+        </div>
+    </div>
+
+    <script>
+        // Drag and Drop Logic
+        function allowDrop(ev) {
+            ev.preventDefault();
+        }
+
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.id);
+        }
+
+        function drop(ev) {
+            ev.preventDefault();
+            var data = ev.dataTransfer.getData("text");
+            var nodeCopy = document.getElementById(data).cloneNode(true);
+            nodeCopy.id = "copy-" + Date.now(); 
+            // Allow removal on click
+            nodeCopy.onclick = function() { this.remove(); };
+            ev.target.appendChild(nodeCopy);
+        }
+
+        function checkUnits() {
+            const fZone = document.getElementById('drop-force');
+            const pZone = document.getElementById('drop-pressure');
+            const eZone = document.getElementById('drop-energy');
+            const pwZone = document.getElementById('drop-power');
+            
+            // Force F = ma = kg * m * s^-2
+            const fContent = Array.from(fZone.children).map(c => c.innerText.trim()).sort().join('');
+            const fTarget = ["kg", "m", "s⁻²"].sort().join('');
+
+            // Pressure P = F/A = (kg*m/s^2)/m^2 = kg * m^-1 * s^-2
+            const pContent = Array.from(pZone.children).map(c => c.innerText.trim()).sort().join('');
+            const pTarget = ["kg", "m⁻¹", "s⁻²"].sort().join('');
+
+            // Energy E = F*d = (kg*m/s^2)*m = kg * m^2 * s^-2
+            const eContent = Array.from(eZone.children).map(c => c.innerText.trim()).sort().join('');
+            const eTarget = ["kg", "m²", "s⁻²"].sort().join('');
+
+            // Power P = E/t = (kg*m^2*s^-2)/s = kg * m^2 * s^-3
+            const pwContent = Array.from(pwZone.children).map(c => c.innerText.trim()).sort().join('');
+            const pwTarget = ["kg", "m²", "s⁻³"].sort().join('');
+
+            let score = 0;
+            
+            // Visual feedback & scoring
+            [
+                { zone: fZone, content: fContent, target: fTarget },
+                { zone: pZone, content: pContent, target: pTarget },
+                { zone: eZone, content: eContent, target: eTarget },
+                { zone: pwZone, content: pwContent, target: pwTarget }
+            ].forEach(item => {
+                item.zone.classList.remove('success-bg', 'error-bg');
+                if(item.content === item.target && item.content !== "") {
+                    item.zone.classList.add('success-bg');
+                    score++;
+                } else {
+                    item.zone.classList.add('error-bg');
+                }
+            });
+
+            if(score === 4) {
+                showModal("Scientific Master!", "You've correctly deduced the fundamental units for Force, Pressure, Energy, and Power.", "success");
+                updateProgress(35);
+            } else {
+                showModal("Keep Trying", "Some units aren't quite right. Remember to simplify the base components step-by-step!", "error");
+            }
+        }
+
+        // Sig Fig Logic
+        function calcSigFigs() {
+            let val = document.getElementById('sigFigInput').value.trim();
+            if(!val || isNaN(val)) return;
+
+            let result = analyzeSigFigs(val);
+            document.getElementById('sigFigResult').classList.remove('hidden');
+            document.getElementById('sigFigCount').innerText = result.count;
+            document.getElementById('sigFigExplanation').innerText = result.explanation;
+            updateProgress(50);
+        }
+
+        function analyzeSigFigs(n) {
+            // Remove negative sign
+            let original = n;
+            n = n.replace('-', '');
+            
+            if (!n.includes('.')) {
+                // Integer logic (trailing zeros not sig)
+                let trimmed = n.replace(/^0+/, '').replace(/0+$/, '');
+                return {
+                    count: trimmed.length,
+                    explanation: "In an integer without a decimal point, trailing and leading zeros are not significant."
+                };
+            } else {
+                // Decimal logic
+                let parts = n.split('.');
+                let leadingZeroesRemoved = n.replace(/^0+(\.?)0*/, '');
+                if (leadingZeroesRemoved.startsWith('.')) leadingZeroesRemoved = leadingZeroesRemoved.substring(1);
+                
+                let count = leadingZeroesRemoved.replace('.', '').length;
+                return {
+                    count: count,
+                    explanation: "For decimals, leading zeros are not significant, but trailing zeros are."
+                };
+            }
+        }
+
+        // Quiz Logic
+        function handleQuizSelection(optionElement, index) {
+            const parent = optionElement.closest('.quiz-card');
+            const options = parent.querySelectorAll('.quiz-option');
+            const correctAnswerIndex = parseInt(parent.dataset.correct);
+            
+            // Prevent multiple selections if already answered correctly/incorrectly
+            if (parent.dataset.answered === "true") return;
+
+            options.forEach(opt => opt.classList.remove('selected', 'correct', 'incorrect'));
+            
+            if (index === correctAnswerIndex) {
+                optionElement.classList.add('correct');
+                parent.dataset.answered = "true";
+                checkAllQuizProgress();
+            } else {
+                optionElement.classList.add('incorrect');
+                options[correctAnswerIndex].classList.add('correct');
+                parent.dataset.answered = "true";
+            }
+        }
+
+        function checkAllQuizProgress() {
+            const allQuizzes = document.querySelectorAll('.quiz-card');
+            const answered = document.querySelectorAll('.quiz-card[data-answered="true"]');
+            if (answered.length > 0) {
+                // Increase progress proportionally based on quiz completion
+                updateProgress(50 + (answered.length / allQuizzes.length) * 20);
+            }
+        }
+
+        // Magnitude Logic
+        function checkMagnitude() {
+            const m1 = document.getElementById('mag1').value;
+            const m2 = document.getElementById('mag2').value;
+            const m3 = document.getElementById('mag3').value;
+            const m4 = document.getElementById('mag4').value;
+
+            if(m1 === '10^2' && m2 === '10^-10' && m3 === '10^24' && m4 === '10^-1') {
+                showModal("Scale Expert", "You have a perfect sense of physical scale!", "success");
+                updateProgress(85);
+            } else {
+                showModal("Scale Drift", "Check your powers of 10. Think about mass vs volume!", "error");
+            }
+        }
+
+        // Estimation Logic
+        function revealEstimation(type) {
+            document.getElementById('ans' + type.charAt(0).toUpperCase() + type.slice(1)).classList.remove('hidden');
+            updateProgress(100);
+        }
+
+        // UI Helpers
+        function showModal(title, msg, type) {
+            const modal = document.getElementById('modalOverlay');
+            const icon = document.getElementById('modalIcon');
+            modal.classList.remove('hidden');
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalMsg').innerText = msg;
+            
+            if(type === 'success') {
+                icon.innerHTML = '<i class="fas fa-check text-white text-2xl"></i>';
+                icon.className = 'w-16 h-16 rounded-full mx-auto flex items-center justify-center mb-4 bg-green-500';
+            } else {
+                icon.innerHTML = '<i class="fas fa-times text-white text-2xl"></i>';
+                icon.className = 'w-16 h-16 rounded-full mx-auto flex items-center justify-center mb-4 bg-red-500';
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.add('hidden');
+        }
+
+        let currentProgress = 0;
+        function updateProgress(target) {
+            if (target > currentProgress) {
+                currentProgress = target;
+                document.getElementById('progressBar').style.width = currentProgress + "%";
+            }
+        }
+
+        window.onload = function() {
+            console.log("Physics Lesson Ready.");
+        };
+    </script>
+</body>
+</html>
